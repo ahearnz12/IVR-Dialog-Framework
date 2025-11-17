@@ -1,0 +1,7 @@
+{
+  "PromptId": {"S": "HELP_GENERAL"},
+  "PromptText": {"S": "I can help you with your request. You can say things like 'main menu' to start over, or 'agent' to speak with a representative."},
+  "PromptType": {"S": "Help"},
+  "Language": {"S": "en-US"},
+  "Version": {"N": "1"}
+}

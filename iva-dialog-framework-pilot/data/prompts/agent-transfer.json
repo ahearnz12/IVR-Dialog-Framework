@@ -1,0 +1,7 @@
+{
+  "PromptId": {"S": "AGENT_TRANSFER"},
+  "PromptText": {"S": "I understand you'd like to speak with an agent. Let me transfer you now."},
+  "PromptType": {"S": "Transfer"},
+  "Language": {"S": "en-US"},
+  "Version": {"N": "1"}
+}

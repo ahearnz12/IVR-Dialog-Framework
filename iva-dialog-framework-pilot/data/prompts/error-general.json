@@ -1,0 +1,7 @@
+{
+  "PromptId": {"S": "ERROR_GENERAL"},
+  "PromptText": {"S": "I'm sorry, something went wrong. Let me transfer you to an agent who can help."},
+  "PromptType": {"S": "Error"},
+  "Language": {"S": "en-US"},
+  "Version": {"N": "1"}
+}

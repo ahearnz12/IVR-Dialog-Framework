@@ -1,0 +1,50 @@
+{
+  "DialogModuleId": {"S": "GR1000"},
+  "Feature": {"S": "Greeting"},
+  "Description": {"S": "Language selection"},
+  "Intents": {
+    "M": {
+      "Digit": {
+        "M": {
+          "Enabled": {"BOOL": true}
+        }
+      },
+      "Help": {
+        "M": {
+          "Enabled": {"BOOL": true}
+        }
+      }
+    }
+  },
+  "Prompts": {
+    "M": {
+      "Initial": {"S": "Press 1 for English, or press 2 for Spanish"},
+      "NoMatch1": {"S": "I did not understand. Press 1 for English, or press 2 for Spanish"},
+      "NoMatch2": {"S": "Please enter 1 or 2"},
+      "NoInput1": {"S": "I did not hear you. Press 1 for English, or press 2 for Spanish"},
+      "NoInput2": {"S": "Please press 1 for English, or press 2 for Spanish"},
+      "FulfilmentComplete": {"S": "Thank you"}
+    }
+  },
+  "Retries": {
+    "M": {
+      "NoMatch": {"N": "2"},
+      "NoInput": {"N": "2"}
+    }
+  },
+  "Timeouts": {
+    "M": {
+      "StartOfSpeech": {"N": "6000"},
+      "EndOfSpeech": {"N": "200"},
+      "MaxDuration": {"N": "13000"}
+    }
+  },
+  "BargeIn": {"BOOL": true},
+  "DigitConstraints": {
+    "M": {
+      "MinDigits": {"N": "1"},
+      "MaxDigits": {"N": "1"},
+      "ValidationRegex": {"S": "^[12]$"}
+    }
+  }
+}

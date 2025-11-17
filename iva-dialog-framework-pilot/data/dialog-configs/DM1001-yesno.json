@@ -1,0 +1,43 @@
+{
+  "DialogModuleId": {"S": "DM1001"},
+  "Feature": {"S": "Authentication"},
+  "Description": {"S": "Confirm PIN understanding"},
+  "Intents": {
+    "M": {
+      "YesNo": {
+        "M": {
+          "Enabled": {"BOOL": true}
+        }
+      },
+      "Help": {
+        "M": {
+          "Enabled": {"BOOL": true}
+        }
+      }
+    }
+  },
+  "Prompts": {
+    "M": {
+      "Initial": {"S": "Do you know your PIN?"},
+      "NoMatch1": {"S": "I didn't understand. Please say yes or no"},
+      "NoMatch2": {"S": "Please respond with yes or no"},
+      "NoInput1": {"S": "I didn't hear you. Do you know your PIN?"},
+      "NoInput2": {"S": "Please say yes or no"},
+      "FulfilmentComplete": {"S": "Thank you"}
+    }
+  },
+  "Retries": {
+    "M": {
+      "NoMatch": {"N": "2"},
+      "NoInput": {"N": "2"}
+    }
+  },
+  "Timeouts": {
+    "M": {
+      "StartOfSpeech": {"N": "6000"},
+      "EndOfSpeech": {"N": "200"},
+      "MaxDuration": {"N": "13000"}
+    }
+  },
+  "BargeIn": {"BOOL": true}
+}

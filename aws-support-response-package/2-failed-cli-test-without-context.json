@@ -1,0 +1,38 @@
+{
+  "test_description": "Failed CLI test showing Lex bot falls back WITHOUT contexts",
+  "test_command": "aws lexv2-runtime recognize-text --bot-id NA4X6UXYIB --bot-alias-id GHHMAD5OJB --locale-id en_US --session-id test-no-context --text '1234' --region us-east-1",
+  "test_result": "FALLBACK",
+  "matched_intent": "FallbackIntent",
+  "slot_value": null,
+  "full_response": {
+    "sessionId": "test-no-context",
+    "messages": [],
+    "sessionState": {
+      "sessionAttributes": {},
+      "intent": {
+        "name": "FallbackIntent",
+        "slots": {},
+        "state": "ReadyForFulfillment",
+        "confirmationState": "None"
+      }
+    },
+    "interpretations": [
+      {
+        "intent": {
+          "name": "FallbackIntent",
+          "slots": {},
+          "state": "ReadyForFulfillment",
+          "confirmationState": "None"
+        },
+        "interpretationSource": "Lex"
+      }
+    ],
+    "inputMode": "Text",
+    "inputTranscript": "1234"
+  },
+  "notes": [
+    "This test shows the Lex bot falls back to FallbackIntent when NO context is provided",
+    "This is the expected behavior - contexts control which intents are valid",
+    "Connect MUST pass the activeContexts from the Init Lambda to Lex for this to work"
+  ]
+}

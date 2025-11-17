@@ -1,0 +1,7 @@
+{
+  "PromptId": {"S": "MAIN_MENU"},
+  "PromptText": {"S": "Returning to the main menu."},
+  "PromptType": {"S": "Navigation"},
+  "Language": {"S": "en-US"},
+  "Version": {"N": "1"}
+}

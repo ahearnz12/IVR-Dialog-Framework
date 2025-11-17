@@ -1,0 +1,38 @@
+# Go build artifacts
+*.zip
+bootstrap
+lambda/*/bootstrap
+lambda/*/function.zip
+
+# Go modules
+go.sum
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+
+# AWS credentials (never commit!)
+*.pem
+*.key
+credentials
+
+# Build output
+dist/
+build/
+
+# CloudFormation outputs
+outputs.json
+stack-outputs.json

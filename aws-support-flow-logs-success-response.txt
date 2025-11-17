@@ -1,0 +1,53 @@
+Hi Julissa,
+
+Thank you for the solution! Adding the "Set logging behavior" block resolved the issue completely.
+
+## What I Did
+
+1. Added "Set logging behavior" block as the first block in the contact flow
+2. Configured it to "Enable logging"
+3. Connected: Entry point → Set logging behavior → Welcome prompt
+4. Published the flow
+
+## Test Results
+
+✅ Made test call at November 17, 2025 22:10:58 UTC
+✅ Flow logs now appearing in /aws/connect/ahearnz
+✅ Complete execution trace visible with all block details
+✅ Can see Lambda invocations, Lex bot interactions, and all parameters
+
+**ContactId:** 386a7282-69b6-4658-a764-904ee4c91872
+**Log Stream:** 2025/11/17/22/stream-HiL3jEZq1Oyx484dkr5AlQ==
+
+The logs show the complete flow execution:
+- SetLoggingBehavior (Enable)
+- Welcome prompt
+- Init Lambda (GR1000) - Language selection
+- Lex Bot - User input
+- Init Lambda (DM1000) - PIN collection
+- Lex Bot - PIN entry
+- Init Lambda (DM1001) - PIN confirmation
+- Lex Bot - Confirmation
+- Success message
+- Disconnect
+
+## Resolution
+
+The issue is now completely resolved. I understand now that:
+- Instance-level logging enables the **capability** to log
+- Flow-level "Set logging behavior" block **activates** logging for that specific flow
+- Both are required for logs to be written
+
+This was not obvious from the UI, and I appreciate your clear guidance on the solution.
+
+## Impact
+
+This resolves our production blocker. We can now:
+- Troubleshoot flow issues with complete visibility
+- See exact block execution and parameters
+- Debug any future issues efficiently
+
+Thank you for your excellent support and quick resolution!
+
+Best regards,
+Alexander Hearnz

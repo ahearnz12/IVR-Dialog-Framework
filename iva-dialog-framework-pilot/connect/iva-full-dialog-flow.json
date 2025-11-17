@@ -1,0 +1,305 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "d19eafd0-0ecf-4a8c-9ae8-831cae33e3b5",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 20,
+      "y": 20
+    },
+    "snapToGrid": false,
+    "name": "IVA Dialog Framework - Full Flow",
+    "description": "Language selection (GR1000), PIN collection (DM1000), and confirmation (DM1001)",
+    "type": "contactFlow",
+    "status": "published"
+  },
+  "Actions": [
+    {
+      "Identifier": "d19eafd0-0ecf-4a8c-9ae8-831cae33e3b5",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "Welcome to the I V A Dialog Framework."
+      },
+      "Transitions": {
+        "NextAction": "46bdc4af-0e7e-4ab0-9716-f56130516cb0",
+        "Errors": [],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "46bdc4af-0e7e-4ab0-9716-f56130516cb0",
+      "Type": "InvokeLambdaFunction",
+      "Parameters": {
+        "LambdaFunctionARN": "arn:aws:lambda:us-east-1:951687229029:function:iva-dialog-initializer-pilot",
+        "InvocationTimeLimitSeconds": "8",
+        "LambdaInvocationAttributes": {
+          "DialogModuleId": "GR1000"
+        }
+      },
+      "Transitions": {
+        "NextAction": "883f92dd-0de2-4ef5-8025-70146a41b4fa",
+        "Errors": [
+          {
+            "NextAction": "e7289835-c2f2-484e-a295-824cc57edb14",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "883f92dd-0de2-4ef5-8025-70146a41b4fa",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "$.External.prompt"
+      },
+      "Transitions": {
+        "NextAction": "571c1139-173b-4450-8ee4-996419cd3068",
+        "Errors": [],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "571c1139-173b-4450-8ee4-996419cd3068",
+      "Type": "ConnectParticipantWithLexBot",
+      "Parameters": {
+        "LexV2Bot": {
+          "AliasArn": "arn:aws:lex:us-east-1:951687229029:bot-alias/NA4X6UXYIB/GHHMAD5OJB"
+        }
+      },
+      "Transitions": {
+        "NextAction": "e7289835-c2f2-484e-a295-824cc57edb14",
+        "Errors": [
+          {
+            "NextAction": "e7289835-c2f2-484e-a295-824cc57edb14",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": [
+          {
+            "NextAction": "93bfb037-dc05-4515-8cc3-b9e883478ec6",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": ["$.Lex.IntentName", "Digit"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "93bfb037-dc05-4515-8cc3-b9e883478ec6",
+      "Type": "InvokeLambdaFunction",
+      "Parameters": {
+        "LambdaFunctionARN": "arn:aws:lambda:us-east-1:951687229029:function:iva-dialog-code-hook-pilot",
+        "InvocationTimeLimitSeconds": "8",
+        "LambdaInvocationAttributes": {
+          "inputTranscript": "$.Lex.IntentName",
+          "sessionState": "$.Lex.SessionAttributes"
+        }
+      },
+      "Transitions": {
+        "NextAction": "d9ccb078-ddb5-409e-a677-f36a7078547c",
+        "Errors": [
+          {
+            "NextAction": "e7289835-c2f2-484e-a295-824cc57edb14",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "d9ccb078-ddb5-409e-a677-f36a7078547c",
+      "Type": "InvokeLambdaFunction",
+      "Parameters": {
+        "LambdaFunctionARN": "arn:aws:lambda:us-east-1:951687229029:function:iva-dialog-initializer-pilot",
+        "InvocationTimeLimitSeconds": "8",
+        "LambdaInvocationAttributes": {
+          "DialogModuleId": "DM1000"
+        }
+      },
+      "Transitions": {
+        "NextAction": "279e8267-7ee2-4b79-b2e6-23206aef2221",
+        "Errors": [
+          {
+            "NextAction": "e7289835-c2f2-484e-a295-824cc57edb14",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "279e8267-7ee2-4b79-b2e6-23206aef2221",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "$.External.prompt"
+      },
+      "Transitions": {
+        "NextAction": "16a6b6e4-693a-4633-b128-db8a1de26707",
+        "Errors": [],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "16a6b6e4-693a-4633-b128-db8a1de26707",
+      "Type": "ConnectParticipantWithLexBot",
+      "Parameters": {
+        "LexV2Bot": {
+          "AliasArn": "arn:aws:lex:us-east-1:951687229029:bot-alias/NA4X6UXYIB/GHHMAD5OJB"
+        }
+      },
+      "Transitions": {
+        "NextAction": "e7289835-c2f2-484e-a295-824cc57edb14",
+        "Errors": [
+          {
+            "NextAction": "e7289835-c2f2-484e-a295-824cc57edb14",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": [
+          {
+            "NextAction": "70886534-2b70-4c58-97e6-e0c91a55b0d0",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": ["$.Lex.IntentName", "Digit"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "70886534-2b70-4c58-97e6-e0c91a55b0d0",
+      "Type": "InvokeLambdaFunction",
+      "Parameters": {
+        "LambdaFunctionARN": "arn:aws:lambda:us-east-1:951687229029:function:iva-dialog-code-hook-pilot",
+        "InvocationTimeLimitSeconds": "8",
+        "LambdaInvocationAttributes": {
+          "inputTranscript": "$.Lex.IntentName",
+          "sessionState": "$.Lex.SessionAttributes"
+        }
+      },
+      "Transitions": {
+        "NextAction": "d41f19b3-d91e-44ab-be72-24cafa2b62d3",
+        "Errors": [
+          {
+            "NextAction": "e7289835-c2f2-484e-a295-824cc57edb14",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "d41f19b3-d91e-44ab-be72-24cafa2b62d3",
+      "Type": "InvokeLambdaFunction",
+      "Parameters": {
+        "LambdaFunctionARN": "arn:aws:lambda:us-east-1:951687229029:function:iva-dialog-initializer-pilot",
+        "InvocationTimeLimitSeconds": "8",
+        "LambdaInvocationAttributes": {
+          "DialogModuleId": "DM1001"
+        }
+      },
+      "Transitions": {
+        "NextAction": "12d3ca42-b3c9-4a9b-84d7-4e4841465e95",
+        "Errors": [
+          {
+            "NextAction": "e7289835-c2f2-484e-a295-824cc57edb14",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "12d3ca42-b3c9-4a9b-84d7-4e4841465e95",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "$.External.prompt"
+      },
+      "Transitions": {
+        "NextAction": "42e4dcc5-f676-49d5-90cc-24ea67965c63",
+        "Errors": [],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "42e4dcc5-f676-49d5-90cc-24ea67965c63",
+      "Type": "ConnectParticipantWithLexBot",
+      "Parameters": {
+        "LexV2Bot": {
+          "AliasArn": "arn:aws:lex:us-east-1:951687229029:bot-alias/NA4X6UXYIB/GHHMAD5OJB"
+        }
+      },
+      "Transitions": {
+        "NextAction": "e7289835-c2f2-484e-a295-824cc57edb14",
+        "Errors": [
+          {
+            "NextAction": "e7289835-c2f2-484e-a295-824cc57edb14",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": [
+          {
+            "NextAction": "0c56a041-e17f-4d21-b622-925c5f79a7d1",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": ["$.Lex.IntentName", "YesNo"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "0c56a041-e17f-4d21-b622-925c5f79a7d1",
+      "Type": "InvokeLambdaFunction",
+      "Parameters": {
+        "LambdaFunctionARN": "arn:aws:lambda:us-east-1:951687229029:function:iva-dialog-code-hook-pilot",
+        "InvocationTimeLimitSeconds": "8",
+        "LambdaInvocationAttributes": {
+          "inputTranscript": "$.Lex.IntentName",
+          "sessionState": "$.Lex.SessionAttributes"
+        }
+      },
+      "Transitions": {
+        "NextAction": "f73032db-6eb9-4b41-a15c-6f6b49b10aa3",
+        "Errors": [
+          {
+            "NextAction": "e7289835-c2f2-484e-a295-824cc57edb14",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "f73032db-6eb9-4b41-a15c-6f6b49b10aa3",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "Thank you. Your language selection, PIN, and confirmation have been collected successfully."
+      },
+      "Transitions": {
+        "NextAction": "24353244-c9ef-43d4-9653-c3329ee9419a",
+        "Errors": [],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "e7289835-c2f2-484e-a295-824cc57edb14",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "I'm sorry, there was an error processing your request. Please try again later."
+      },
+      "Transitions": {
+        "NextAction": "24353244-c9ef-43d4-9653-c3329ee9419a",
+        "Errors": [],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "24353244-c9ef-43d4-9653-c3329ee9419a",
+      "Type": "DisconnectParticipant",
+      "Parameters": {},
+      "Transitions": {}
+    }
+  ]
+}

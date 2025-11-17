@@ -1,0 +1,329 @@
+{
+  "required": ["dialogId"],
+  "properties": {
+    "dialogId": {
+      "type": "string",
+      "description": "Unique identifier for the dialog configuration"
+    },
+    "Feature": {
+      "type": "string",
+      "description": "Feature name associated with this dialog"
+    },
+    "Description": {
+      "type": "string",
+      "description": "Description of the dialog configuration"
+    },
+    "Modes": {
+      "type": "object",
+      "description": "Dialog modes configuration",
+      "properties": {
+        "DTMFOnly": {
+          "type": "boolean",
+          "description": "Enable DTMF only mode"
+        }
+      }
+    },
+    "Intents": {
+      "type": "object",
+      "description": "Intent configurations",
+      "properties": {
+        "Digit": {
+          "type": "object",
+          "description": "Digit intent",
+          "properties": {
+            "Enabled": {
+              "type": "boolean"
+            },
+            "Options": {
+              "type": "array"
+            }
+          },
+          "required": ["Enabled"]
+        },
+        "Alphanumeric": {
+          "type": "object",
+          "description": "Alphanumeric intent",
+          "properties": {
+            "Enabled": {
+              "type": "boolean"
+            },
+            "Options": {
+              "type": "array"
+            }
+          },
+          "required": ["Enabled"]
+        },
+        "YesNo": {
+          "type": "object",
+          "description": "Yes/No intent",
+          "properties": {
+            "Enabled": {
+              "type": "boolean"
+            },
+            "Options": {
+              "type": "array"
+            }
+          },
+          "required": ["Enabled"]
+        },
+        "Picklist": {
+          "type": "object",
+          "description": "Picklist intent",
+          "properties": {
+            "Enabled": {
+              "type": "boolean"
+            },
+            "Options": {
+              "type": "array"
+            }
+          },
+          "required": ["Enabled"]
+        },
+        "Help": {
+          "type": "object",
+          "description": "Help intent",
+          "properties": {
+            "Enabled": {
+              "type": "boolean"
+            },
+            "Options": {
+              "type": "array"
+            }
+          },
+          "required": ["Enabled"]
+        },
+        "WaitAndContinue": {
+          "type": "object",
+          "description": "Wait and continue intent",
+          "properties": {
+            "Enabled": {
+              "type": "boolean"
+            },
+            "Options": {
+              "type": "array"
+            }
+          },
+          "required": ["Enabled"]
+        },
+        "RepStrategy": {
+          "type": "object",
+          "description": "Repeat strategy intent",
+          "properties": {
+            "Enabled": {
+              "type": "boolean"
+            },
+            "Options": {
+              "type": "array"
+            }
+          },
+          "required": ["Enabled"]
+        },
+        "MainMenu": {
+          "type": "object",
+          "description": "Main menu intent",
+          "properties": {
+            "Enabled": {
+              "type": "boolean"
+            },
+            "Options": {
+              "type": "array"
+            }
+          },
+          "required": ["Enabled"]
+        }
+      }
+    },
+    "Logging": {
+      "type": "object",
+      "description": "Logging configuration",
+      "properties": {
+        "Enabled": {
+          "type": "boolean"
+        },
+        "Options": {
+          "type": "array",
+          "description": "Logging options",
+          "items": {
+            "type": "string",
+            "enum": ["LOGGING_ACTIVE"]
+          }
+        }
+      }
+    },
+    "Confirmation": {
+      "type": "object",
+      "description": "Confirmation configuration",
+      "properties": {
+        "Enabled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "BargeIn": {
+      "type": "boolean",
+      "description": "Enable barge-in functionality"
+    },
+    "Retries": {
+      "type": "object",
+      "description": "Retry configuration",
+      "properties": {
+        "NoMatch": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of retries on no match"
+        },
+        "NoInput": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of retries on no input"
+        }
+      }
+    },
+    "DigitConstraints": {
+      "type": "object",
+      "description": "Digit input constraints",
+      "properties": {
+        "MinDigits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "MaxDigits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ValidationRegex": {
+          "type": "string",
+          "description": "Regular expression for digit validation (max 200 chars)",
+          "maxLength": 200
+        }
+      }
+    },
+    "AlphaConstraints": {
+      "type": "object",
+      "description": "Alphabetic input constraints",
+      "properties": {
+        "MinLength": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "MaxLength": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ValidationRegex": {
+          "type": "string",
+          "description": "Regular expression for alpha validation (max 200 chars)",
+          "maxLength": 200
+        }
+      }
+    },
+    "Prompts": {
+      "type": "object",
+      "description": "Prompt messages",
+      "properties": {
+        "Initial": {
+          "type": "string"
+        },
+        "NoMatch1": {
+          "type": "string"
+        },
+        "NoMatch2": {
+          "type": "string"
+        },
+        "NoInput1": {
+          "type": "string"
+        },
+        "NoInput2": {
+          "type": "string"
+        },
+        "Confirmation": {
+          "type": "string"
+        },
+        "FulfilmentComplete": {
+          "type": "string"
+        },
+        "Help": {
+          "type": "string"
+        }
+      }
+    },
+    "Timeouts": {
+      "type": "object",
+      "description": "Timeout configuration",
+      "properties": {
+        "StartOfSpeech": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "EndOfSpeech": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "MaxDuration": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "DTMFMappings": {
+      "type": "object",
+      "description": "DTMF key to action mappings",
+      "properties": {
+        "0": {
+          "type": "string"
+        },
+        "1": {
+          "type": "string"
+        },
+        "2": {
+          "type": "string"
+        },
+        "3": {
+          "type": "string"
+        },
+        "4": {
+          "type": "string"
+        },
+        "5": {
+          "type": "string"
+        },
+        "6": {
+          "type": "string"
+        },
+        "7": {
+          "type": "string"
+        },
+        "8": {
+          "type": "string"
+        },
+        "9": {
+          "type": "string"
+        },
+        "*": {
+          "type": "string"
+        },
+        "#": {
+          "type": "string"
+        }
+      }
+    },
+    "DTMFSwitch": {
+      "type": "string",
+      "description": "DTMF switch configuration"
+    }
+  },
+  "definitions": {
+    "intent": {
+      "type": "object",
+      "required": ["Enabled"],
+      "properties": {
+        "Enabled": {
+          "type": "boolean"
+        },
+        "Options": {
+          "type": "array"
+        }
+      }
+    }
+  }
+}

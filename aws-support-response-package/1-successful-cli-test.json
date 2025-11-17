@@ -1,0 +1,67 @@
+{
+  "test_description": "Successful CLI test showing Lex bot works correctly WITH contexts",
+  "test_command": "aws lexv2-runtime recognize-text --bot-id NA4X6UXYIB --bot-alias-id GHHMAD5OJB --locale-id en_US --session-id test-flow-1762956926 --text '1234' --session-state '{\"activeContexts\":[{\"name\":\"digit\",\"contextAttributes\":{},\"timeToLive\":{\"turnsToLive\":1,\"timeToLiveInSeconds\":300}}],\"sessionAttributes\":{\"DialogModuleId\":\"DM1000\",\"Feature\":\"Authentication\"}}' --region us-east-1",
+  "test_result": "SUCCESS",
+  "matched_intent": "digits",
+  "slot_value": "1234",
+  "full_response": {
+    "sessionId": "test-flow-1762956926",
+    "messages": [],
+    "sessionState": {
+      "activeContexts": [
+        {
+          "name": "digit",
+          "contextAttributes": {},
+          "timeToLive": {
+            "turnsToLive": 0,
+            "timeToLiveInSeconds": 300
+          }
+        }
+      ],
+      "sessionAttributes": {
+        "DialogModuleId": "DM1000",
+        "Feature": "Authentication"
+      },
+      "intent": {
+        "name": "digits",
+        "slots": {
+          "DigitData": {
+            "value": {
+              "originalValue": "1234",
+              "interpretedValue": "1234",
+              "resolvedValues": ["1234"]
+            }
+          }
+        },
+        "state": "ReadyForFulfillment",
+        "confirmationState": "None"
+      }
+    },
+    "interpretations": [
+      {
+        "intent": {
+          "name": "digits",
+          "slots": {
+            "DigitData": {
+              "value": {
+                "originalValue": "1234",
+                "interpretedValue": "1234",
+                "resolvedValues": ["1234"]
+              }
+            }
+          },
+          "state": "ReadyForFulfillment",
+          "confirmationState": "None"
+        },
+        "interpretationSource": "Lex"
+      }
+    ],
+    "inputMode": "Text",
+    "inputTranscript": "1234"
+  },
+  "notes": [
+    "This test shows the Lex bot correctly matches the 'digits' intent when the 'digit' context is active",
+    "The Init Lambda (iva-dialog-initializer-pilot) returns this exact context structure",
+    "Connect needs to pass this session state to Lex for intent matching to work"
+  ]
+}

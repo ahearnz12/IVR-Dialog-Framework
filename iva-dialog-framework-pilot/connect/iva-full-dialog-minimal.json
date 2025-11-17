@@ -1,0 +1,181 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "a1111111-1111-1111-1111-111111111111",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 20,
+      "y": 20
+    },
+    "snapToGrid": false,
+    "name": "IVA Dialog Framework - Minimal",
+    "description": "Minimal flow - configure Lex blocks manually",
+    "type": "contactFlow",
+    "status": "published"
+  },
+  "Actions": [
+    {
+      "Identifier": "a1111111-1111-1111-1111-111111111111",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "Welcome to the I V A Dialog Framework."
+      },
+      "Transitions": {
+        "NextAction": "b2222222-2222-2222-2222-222222222222",
+        "Errors": [],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "b2222222-2222-2222-2222-222222222222",
+      "Type": "InvokeLambdaFunction",
+      "Parameters": {
+        "LambdaFunctionARN": "arn:aws:lambda:us-east-1:951687229029:function:iva-dialog-initializer-pilot",
+        "InvocationTimeLimitSeconds": "8",
+        "LambdaInvocationAttributes": {
+          "DialogModuleId": "GR1000"
+        }
+      },
+      "Transitions": {
+        "NextAction": "c3333333-3333-3333-3333-333333333333",
+        "Errors": [
+          {
+            "NextAction": "z9999999-9999-9999-9999-999999999999",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "c3333333-3333-3333-3333-333333333333",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "$.External.prompt"
+      },
+      "Transitions": {
+        "NextAction": "d4444444-4444-4444-4444-444444444444",
+        "Errors": [],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "d4444444-4444-4444-4444-444444444444",
+      "Type": "GetParticipantInput",
+      "Parameters": {
+        "Text": "Press 1 for English or 2 for Spanish",
+        "InputTimeLimitSeconds": "5"
+      },
+      "Transitions": {
+        "NextAction": "e5555555-5555-5555-5555-555555555555",
+        "Errors": [
+          {
+            "NextAction": "z9999999-9999-9999-9999-999999999999",
+            "ErrorType": "InputTimeLimitExceeded"
+          },
+          {
+            "NextAction": "z9999999-9999-9999-9999-999999999999",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "e5555555-5555-5555-5555-555555555555",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "Language selection complete. Moving to PIN collection."
+      },
+      "Transitions": {
+        "NextAction": "f6666666-6666-6666-6666-666666666666",
+        "Errors": [],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "f6666666-6666-6666-6666-666666666666",
+      "Type": "InvokeLambdaFunction",
+      "Parameters": {
+        "LambdaFunctionARN": "arn:aws:lambda:us-east-1:951687229029:function:iva-dialog-initializer-pilot",
+        "InvocationTimeLimitSeconds": "8",
+        "LambdaInvocationAttributes": {
+          "DialogModuleId": "DM1000"
+        }
+      },
+      "Transitions": {
+        "NextAction": "g7777777-7777-7777-7777-777777777777",
+        "Errors": [
+          {
+            "NextAction": "z9999999-9999-9999-9999-999999999999",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "g7777777-7777-7777-7777-777777777777",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "$.External.prompt"
+      },
+      "Transitions": {
+        "NextAction": "h8888888-8888-8888-8888-888888888888",
+        "Errors": [],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "h8888888-8888-8888-8888-888888888888",
+      "Type": "GetParticipantInput",
+      "Parameters": {
+        "Text": "Please enter your four digit PIN",
+        "InputTimeLimitSeconds": "5"
+      },
+      "Transitions": {
+        "NextAction": "i9999999-9999-9999-9999-999999999999",
+        "Errors": [
+          {
+            "NextAction": "z9999999-9999-9999-9999-999999999999",
+            "ErrorType": "InputTimeLimitExceeded"
+          },
+          {
+            "NextAction": "z9999999-9999-9999-9999-999999999999",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "i9999999-9999-9999-9999-999999999999",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "Thank you. Your information has been collected successfully."
+      },
+      "Transitions": {
+        "NextAction": "x0000000-0000-0000-0000-000000000000",
+        "Errors": [],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "z9999999-9999-9999-9999-999999999999",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "I'm sorry, there was an error. Please try again later."
+      },
+      "Transitions": {
+        "NextAction": "x0000000-0000-0000-0000-000000000000",
+        "Errors": [],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "x0000000-0000-0000-0000-000000000000",
+      "Type": "DisconnectParticipant",
+      "Parameters": {},
+      "Transitions": {}
+    }
+  ]
+}

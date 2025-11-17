@@ -1,0 +1,212 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "SetWorkingQueue",
+  "Metadata": {
+    "entryPointPosition": {"x": 20, "y": 20},
+    "snapToGrid": false,
+    "ActionMetadata": {
+      "SetWorkingQueue": {
+        "position": {"x": 180, "y": 20}
+      },
+      "PlayWelcome": {
+        "position": {"x": 400, "y": 20}
+      },
+      "InvokeInitializer": {
+        "position": {"x": 620, "y": 20}
+      },
+      "CheckInitSuccess": {
+        "position": {"x": 840, "y": 20}
+      },
+      "SetLexAttributes": {
+        "position": {"x": 1060, "y": 20}
+      },
+      "GetCustomerInput": {
+        "position": {"x": 1280, "y": 20}
+      },
+      "CheckLexSuccess": {
+        "position": {"x": 1500, "y": 20}
+      },
+      "PlaySuccess": {
+        "position": {"x": 1720, "y": 20}
+      },
+      "PlayError": {
+        "position": {"x": 1060, "y": 200}
+      },
+      "Disconnect": {
+        "position": {"x": 1940, "y": 20}
+      }
+    }
+  },
+  "Actions": [
+    {
+      "Identifier": "SetWorkingQueue",
+      "Type": "UpdateContactAttributes",
+      "Parameters": {
+        "Attributes": {
+          "ContactId": "$.ContactId",
+          "DialogModuleId": "DM1000"
+        }
+      },
+      "Transitions": {
+        "NextAction": "PlayWelcome",
+        "Errors": [],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "PlayWelcome",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "Welcome to the I V A Dialog Framework pilot. We will collect your 4 digit PIN."
+      },
+      "Transitions": {
+        "NextAction": "InvokeInitializer",
+        "Errors": [],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "InvokeInitializer",
+      "Type": "InvokeLambdaFunction",
+      "Parameters": {
+        "LambdaFunctionARN": "arn:aws:lambda:us-east-1:951687229029:function:iva-dialog-initializer-pilot",
+        "InvocationTimeLimitSeconds": "8",
+        "LambdaInvocationAttributes": {
+          "ContactId": "$.Attributes.ContactId",
+          "DialogModuleId": "$.Attributes.DialogModuleId"
+        },
+        "ResponseValidation": {
+          "ResponseType": "JSON"
+        }
+      },
+      "Transitions": {
+        "NextAction": "CheckInitSuccess",
+        "Errors": [
+          {
+            "NextAction": "PlayError",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "CheckInitSuccess",
+      "Type": "Compare",
+      "Parameters": {
+        "ComparisonValue": "$.External.sessionAttributes"
+      },
+      "Transitions": {
+        "NextAction": "SetLexAttributes",
+        "Errors": [
+          {
+            "NextAction": "PlayError",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ],
+        "Conditions": [
+          {
+            "NextAction": "SetLexAttributes",
+            "Condition": {
+              "Operator": "IsSet",
+              "Operands": ["$.External.sessionAttributes"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "SetLexAttributes",
+      "Type": "UpdateContactAttributes",
+      "Parameters": {
+        "Attributes": {
+          "LexSessionAttributes": "$.External.sessionAttributes",
+          "LexActiveContexts": "$.External.activeContexts"
+        }
+      },
+      "Transitions": {
+        "NextAction": "GetCustomerInput",
+        "Errors": [],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "GetCustomerInput",
+      "Type": "ConnectParticipantWithLexBot",
+      "Parameters": {
+        "BotName": "iva-dialog-pilot",
+        "BotAlias": "TestAlias",
+        "BotRegion": "us-east-1",
+        "LexVersion": "V2",
+        "Text": "$.Attributes.LexSessionAttributes.Prompts.Initial",
+        "SessionAttributes": "$.Attributes.LexSessionAttributes",
+        "LexV2BotLocaleId": "en_US"
+      },
+      "Transitions": {
+        "NextAction": "CheckLexSuccess",
+        "Errors": [
+          {
+            "NextAction": "PlayError",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "CheckLexSuccess",
+      "Type": "Compare",
+      "Parameters": {
+        "ComparisonValue": "$.Lex.IntentName"
+      },
+      "Transitions": {
+        "NextAction": "PlaySuccess",
+        "Errors": [
+          {
+            "NextAction": "PlayError",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ],
+        "Conditions": [
+          {
+            "NextAction": "PlaySuccess",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": ["$.Lex.IntentName", "digits"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "PlaySuccess",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "Thank you. I have received your PIN. Your session is complete."
+      },
+      "Transitions": {
+        "NextAction": "Disconnect",
+        "Errors": [],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "PlayError",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "I'm sorry, there was an error processing your request. Please try again later."
+      },
+      "Transitions": {
+        "NextAction": "Disconnect",
+        "Errors": [],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "Disconnect",
+      "Type": "DisconnectParticipant",
+      "Parameters": {},
+      "Transitions": {}
+    }
+  ]
+}

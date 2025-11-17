@@ -1,0 +1,63 @@
+# AWS Credentials and Sensitive Data
+*.pem
+*.key
+.aws/
+credentials
+
+# Environment files
+.env
+.env.local
+*.env
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*~
+
+# Archives (keep specific ones we want)
+*.zip
+!aws-support-case-176326709200399.zip
+
+# Build artifacts
+dist/
+build/
+*.pyc
+__pycache__/
+
+# Node modules (if any)
+node_modules/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl
+
+# Go
+*.exe
+*.dll
+*.so
+*.dylib
+vendor/
+
+# Python
+*.py[cod]
+*$py.class
+venv/
+env/
+
+# Cleanup files
+CLEANUP-*.md

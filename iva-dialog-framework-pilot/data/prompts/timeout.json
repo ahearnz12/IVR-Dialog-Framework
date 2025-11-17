@@ -1,0 +1,7 @@
+{
+  "PromptId": {"S": "TIMEOUT_GENERAL"},
+  "PromptText": {"S": "I haven't heard from you in a while. Are you still there?"},
+  "PromptType": {"S": "Timeout"},
+  "Language": {"S": "en-US"},
+  "Version": {"N": "1"}
+}

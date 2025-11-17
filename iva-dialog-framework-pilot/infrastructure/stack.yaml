@@ -1,0 +1,241 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: IVA Dialog Framework Pilot - Complete Infrastructure
+
+Parameters:
+  Environment:
+    Type: String
+    Default: pilot
+    Description: Environment name for resource naming
+
+Resources:
+  # ============================================================================
+  # DynamoDB Tables
+  # ============================================================================
+  
+  DialogConfigTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub iva-dialog-config-${Environment}
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: DialogModuleId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: DialogModuleId
+          KeyType: HASH
+      Tags:
+        - Key: Environment
+          Value: !Ref Environment
+        - Key: Application
+          Value: iva-dialog-framework
+
+  DialogStateTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub iva-dialog-state-${Environment}
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: ContactId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: ContactId
+          KeyType: HASH
+      TimeToLiveSpecification:
+        Enabled: true
+        AttributeName: TTL
+      Tags:
+        - Key: Environment
+          Value: !Ref Environment
+        - Key: Application
+          Value: iva-dialog-framework
+
+  PromptTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub iva-prompts-${Environment}
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: PromptId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: PromptId
+          KeyType: HASH
+      Tags:
+        - Key: Environment
+          Value: !Ref Environment
+        - Key: Application
+          Value: iva-dialog-framework
+
+  # ============================================================================
+  # IAM Role for Lambda Functions
+  # ============================================================================
+  
+  LambdaExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub iva-dialog-lambda-role-${Environment}
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: DynamoDBAccess
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - dynamodb:GetItem
+                  - dynamodb:PutItem
+                  - dynamodb:UpdateItem
+                  - dynamodb:Query
+                  - dynamodb:Scan
+                  - dynamodb:DeleteItem
+                Resource:
+                  - !GetAtt DialogConfigTable.Arn
+                  - !GetAtt DialogStateTable.Arn
+                  - !GetAtt PromptTable.Arn
+      Tags:
+        - Key: Environment
+          Value: !Ref Environment
+        - Key: Application
+          Value: iva-dialog-framework
+
+  # ============================================================================
+  # Lambda Functions
+  # ============================================================================
+  
+  DialogInitializerFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub iva-dialog-initializer-${Environment}
+      Runtime: provided.al2
+      Handler: bootstrap
+      Role: !GetAtt LambdaExecutionRole.Arn
+      Timeout: 30
+      MemorySize: 512
+      Environment:
+        Variables:
+          CONFIG_TABLE: !Ref DialogConfigTable
+          STATE_TABLE: !Ref DialogStateTable
+          PROMPT_TABLE: !Ref PromptTable
+          ENVIRONMENT: !Ref Environment
+      Code:
+        ZipFile: |
+          #!/bin/bash
+          echo "Placeholder - deploy actual code with: make deploy"
+      Tags:
+        - Key: Environment
+          Value: !Ref Environment
+        - Key: Application
+          Value: iva-dialog-framework
+
+  CodeHookFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub iva-dialog-code-hook-${Environment}
+      Runtime: python3.11
+      Handler: index.lambda_handler
+      Role: !GetAtt LambdaExecutionRole.Arn
+      Timeout: 30
+      MemorySize: 512
+      Environment:
+        Variables:
+          CONFIG_TABLE: !Ref DialogConfigTable
+          STATE_TABLE: !Ref DialogStateTable
+          PROMPT_TABLE: !Ref PromptTable
+          ENVIRONMENT: !Ref Environment
+      Code:
+        ZipFile: |
+          def lambda_handler(event, context):
+              return {
+                  'statusCode': 200,
+                  'body': 'Placeholder - deploy actual code with: make deploy'
+              }
+      Tags:
+        - Key: Environment
+          Value: !Ref Environment
+        - Key: Application
+          Value: iva-dialog-framework
+
+  # ============================================================================
+  # Lambda Permissions for Lex
+  # ============================================================================
+  
+  LexInvokeCodeHookPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref CodeHookFunction
+      Action: lambda:InvokeFunction
+      Principal: lexv2.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+
+  LexInvokeInitializerPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref DialogInitializerFunction
+      Action: lambda:InvokeFunction
+      Principal: lexv2.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+
+  # ============================================================================
+  # CloudWatch Log Groups (for better log retention control)
+  # ============================================================================
+  
+  DialogInitializerLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/iva-dialog-initializer-${Environment}
+      RetentionInDays: 7
+
+  CodeHookLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/iva-dialog-code-hook-${Environment}
+      RetentionInDays: 7
+
+# ============================================================================
+# Outputs
+# ============================================================================
+
+Outputs:
+  DialogInitializerArn:
+    Description: ARN of Dialog Initializer Lambda function
+    Value: !GetAtt DialogInitializerFunction.Arn
+    Export:
+      Name: !Sub ${AWS::StackName}-DialogInitializerArn
+  
+  CodeHookArn:
+    Description: ARN of Code Hook Lambda function
+    Value: !GetAtt CodeHookFunction.Arn
+    Export:
+      Name: !Sub ${AWS::StackName}-CodeHookArn
+  
+  DialogInitializerName:
+    Description: Name of Dialog Initializer Lambda function
+    Value: !Ref DialogInitializerFunction
+  
+  CodeHookName:
+    Description: Name of Code Hook Lambda function
+    Value: !Ref CodeHookFunction
+  
+  ConfigTableName:
+    Description: Name of Dialog Config DynamoDB table
+    Value: !Ref DialogConfigTable
+  
+  StateTableName:
+    Description: Name of Dialog State DynamoDB table
+    Value: !Ref DialogStateTable
+  
+  PromptTableName:
+    Description: Name of Prompt DynamoDB table
+    Value: !Ref PromptTable
+  
+  LambdaRoleArn:
+    Description: ARN of Lambda execution role
+    Value: !GetAtt LambdaExecutionRole.Arn

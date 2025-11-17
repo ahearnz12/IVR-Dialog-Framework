@@ -1,0 +1,48 @@
+{
+  "test_description": "Init Lambda response showing correct context structure",
+  "lambda_function": "iva-dialog-initializer-pilot",
+  "test_payload": {
+    "ContactId": "test-123",
+    "DialogModuleId": "DM1000"
+  },
+  "lambda_response": {
+    "activeContexts": [
+      {
+        "name": "digit",
+        "timeToLive": {
+          "turnsToLive": 1,
+          "timeToLiveInSeconds": 300
+        },
+        "contextAttributes": {}
+      },
+      {
+        "name": "help",
+        "timeToLive": {
+          "turnsToLive": 20,
+          "timeToLiveInSeconds": 3600
+        },
+        "contextAttributes": {}
+      }
+    ],
+    "sessionAttributes": {
+      "ContactId": "test-123",
+      "DialogModuleId": "DM1000",
+      "Feature": "Authentication",
+      "Description": "Collect 4-digit PIN",
+      "Prompts": "{\"initial\":\"Please enter your 4-digit PIN\",\"retry\":\"I didn't catch that. Please enter your 4-digit PIN\",\"timeout\":\"I didn't hear anything. Please enter your 4-digit PIN\"}",
+      "Intents": "[\"digits\"]",
+      "DigitConstraints": "{\"min\":4,\"max\":4}",
+      "Retries": "2",
+      "Timeouts": "2",
+      "BargeIn": "true",
+      "retryCount": "0"
+    }
+  },
+  "notes": [
+    "This Lambda response is what Connect receives BEFORE calling the Lex block",
+    "The activeContexts array must be passed to Lex in the session state",
+    "Connect's session attribute mapping: External.sessionState.sessionAttributes should include these contexts",
+    "The 'digit' context with turnsToLive=1 enables the 'digits' intent for ONE turn",
+    "The 'help' context with turnsToLive=20 enables the 'help' intent throughout the dialog"
+  ]
+}

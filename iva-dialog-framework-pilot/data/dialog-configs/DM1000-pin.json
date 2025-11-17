@@ -1,0 +1,50 @@
+{
+  "DialogModuleId": {"S": "DM1000"},
+  "Feature": {"S": "Authentication"},
+  "Description": {"S": "Collect 4-digit PIN"},
+  "Intents": {
+    "M": {
+      "Digit": {
+        "M": {
+          "Enabled": {"BOOL": true}
+        }
+      },
+      "Help": {
+        "M": {
+          "Enabled": {"BOOL": true}
+        }
+      }
+    }
+  },
+  "Prompts": {
+    "M": {
+      "Initial": {"S": "Please enter your 4-digit PIN"},
+      "NoMatch1": {"S": "I didn't get that. Please enter your 4-digit PIN"},
+      "NoMatch2": {"S": "I'm sorry, I still didn't understand. Please enter your 4-digit PIN using the numbers 0 through 9"},
+      "NoInput1": {"S": "I didn't hear anything. Please enter your 4-digit PIN"},
+      "NoInput2": {"S": "I still didn't hear anything. Please enter your 4-digit PIN"},
+      "FulfilmentComplete": {"S": "Thank you, I've received your PIN"}
+    }
+  },
+  "Retries": {
+    "M": {
+      "NoMatch": {"N": "2"},
+      "NoInput": {"N": "2"}
+    }
+  },
+  "Timeouts": {
+    "M": {
+      "StartOfSpeech": {"N": "6000"},
+      "EndOfSpeech": {"N": "200"},
+      "MaxDuration": {"N": "13000"}
+    }
+  },
+  "BargeIn": {"BOOL": true},
+  "DigitConstraints": {
+    "M": {
+      "MinDigits": {"N": "4"},
+      "MaxDigits": {"N": "4"},
+      "ValidationRegex": {"S": "^[0-9]{4}$"}
+    }
+  }
+}

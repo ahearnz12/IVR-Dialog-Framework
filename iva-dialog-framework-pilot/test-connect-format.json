@@ -1,0 +1,10 @@
+{
+  "Details": {
+    "ContactData": {
+      "ContactId": "test-contact-from-connect-123"
+    },
+    "Parameters": {
+      "DialogModuleId": "GR1000"
+    }
+  }
+}
